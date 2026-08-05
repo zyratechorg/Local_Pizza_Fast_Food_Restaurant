@@ -1,0 +1,54 @@
+/* Right-to-Left Layout Overrides */
+[dir="rtl"] {
+  /* Layout adjustments */
+  .footer-links a:hover {
+    transform: translateX(-5px);
+  }
+  
+  .review-card::before {
+    left: 30px;
+    right: auto;
+    transform: scaleX(-1);
+  }
+  
+  .chef-skills {
+    text-align: right;
+  }
+  
+  .timeline-dot {
+    right: 50%;
+    left: auto;
+    transform: translateX(50%);
+  }
+  @media (max-width: 768px) {
+    .timeline-dot {
+      right: 20px;
+      left: auto;
+      transform: none;
+    }
+    .timeline-content {
+      margin-right: 50px;
+      margin-left: 0;
+      width: calc(100% - 50px);
+    }
+  }
+  .timeline-item:nth-child(even) .timeline-content {
+    margin-right: auto;
+    margin-left: 0;
+  }
+  
+  .topping-option-btn .checkbox-indicator {
+    margin-right: auto;
+    margin-left: 0;
+  }
+  
+  .food-card-badges {
+    right: 15px;
+    left: auto;
+  }
+  
+  .btn-favorite {
+    left: 15px;
+    right: auto;
+  }
+}

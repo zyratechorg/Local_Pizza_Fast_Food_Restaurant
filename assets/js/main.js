@@ -1,0 +1,242 @@
+document.addEventListener('DOMContentLoaded', () => {
+  // --- Sticky Navigation Header ---
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add('navbar-scrolled');
+    } else {
+      navbar.classList.remove('navbar-scrolled');
+    }
+  });
+
+  // --- Theme Mode Toggle (Light/Dark) ---
+  const themeToggleBtn = document.getElementById('theme-toggle-btn');
+  const themeIcon = themeToggleBtn ? themeToggleBtn.querySelector('i') : null;
+  const currentTheme = localStorage.getItem('theme') || 'light';
+
+  // Apply initial theme
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  updateThemeIcon(currentTheme);
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      let theme = document.documentElement.getAttribute('data-theme');
+      let targetTheme = 'light';
+      if (theme === 'light') {
+        targetTheme = 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', targetTheme);
+      localStorage.setItem('theme', targetTheme);
+      updateThemeIcon(targetTheme);
+    });
+  }
+
+  function updateThemeIcon(theme) {
+    if (!themeIcon) return;
+    if (theme === 'dark') {
+      themeIcon.className = 'bi bi-sun-fill';
+    } else {
+      themeIcon.className = 'bi bi-moon-stars-fill';
+    }
+  }
+
+  // --- LTR / RTL Script Switcher ---
+  const rtlToggleBtn = document.getElementById('rtl-toggle-btn');
+  const bootstrapLink = document.getElementById('bootstrap-css');
+  const currentDir = localStorage.getItem('direction') || 'ltr';
+
+  // Apply initial layout direction
+  applyDirection(currentDir);
+
+  if (rtlToggleBtn) {
+    rtlToggleBtn.addEventListener('click', () => {
+      let activeDir = document.documentElement.getAttribute('dir');
+      let targetDir = activeDir === 'rtl' ? 'ltr' : 'rtl';
+      applyDirection(targetDir);
+      localStorage.setItem('direction', targetDir);
+    });
+  }
+
+  function applyDirection(dir) {
+    document.documentElement.setAttribute('dir', dir);
+    if (rtlToggleBtn) {
+      rtlToggleBtn.textContent = dir === 'rtl' ? 'LTR' : 'RTL';
+    }
+    // Swap bootstrap stylesheet link
+    if (bootstrapLink) {
+      if (dir === 'rtl') {
+        bootstrapLink.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css';
+      } else {
+        bootstrapLink.href = 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css';
+      }
+    }
+  }
+
+  // --- Back to Top ---
+  const backToTopBtn = document.getElementById('back-to-top-btn');
+  if (backToTopBtn) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTopBtn.classList.add('show');
+      } else {
+        backToTopBtn.classList.remove('show');
+      }
+    });
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+  }
+
+  // --- Favorite Button Interaction ---
+  const favBtns = document.querySelectorAll('.btn-favorite');
+  favBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      btn.classList.toggle('active');
+      const heartIcon = btn.querySelector('i');
+      if (heartIcon) {
+        if (btn.classList.contains('active')) {
+          heartIcon.className = 'bi bi-heart-fill';
+        } else {
+          heartIcon.className = 'bi bi-heart';
+        }
+      }
+    });
+  });
+
+  // --- Clipboard Copy Helper (Coupon Codes) ---
+  const copyButtons = document.querySelectorAll('.btn-copy-coupon');
+  copyButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-coupon-target');
+      const couponTextEl = document.getElementById(targetId);
+      if (couponTextEl) {
+        const textToCopy = couponTextEl.textContent.trim();
+        navigator.clipboard.writeText(textToCopy).then(() => {
+          const originalText = btn.textContent;
+          btn.textContent = 'Copied!';
+          btn.style.backgroundColor = 'var(--accent)';
+          setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.backgroundColor = '';
+          }, 2000);
+        });
+      }
+    });
+  });
+
+  // --- Client-side Form Validations ---
+  const validateForms = document.querySelectorAll('.needs-validation');
+  validateForms.forEach(form => {
+    form.addEventListener('submit', (e) => {
+      if (!form.checkValidity()) {
+        e.preventDefault();
+        e.stopPropagation();
+      } else {
+        e.preventDefault(); // Prevent page reload in mockup template
+        showSuccessModal(form);
+      }
+      form.classList.add('was-validated');
+    }, false);
+  });
+
+  function showSuccessModal(form) {
+    // Check if there is an existing success modal or toast element
+    alert('Thank you! Your request has been submitted successfully.');
+    form.reset();
+    form.classList.remove('was-validated');
+  }
+
+  // --- GLightbox Initialization ---
+  if (typeof GLightbox !== 'undefined') {
+    GLightbox({
+      selector: '.glightbox'
+    });
+  }
+
+  // --- AOS Initialization ---
+  if (typeof AOS !== 'undefined') {
+    AOS.init({
+      duration: 800,
+      easing: 'ease-in-out',
+      once: true
+    });
+  }
+
+  // --- Skeleton Loading States ---
+  const menuCategories = document.querySelectorAll('.menu-category-filter');
+  const menuItemsContainer = document.getElementById('menu-items-grid');
+  if (menuCategories.length > 0 && menuItemsContainer) {
+    menuCategories.forEach(categoryBtn => {
+      categoryBtn.addEventListener('click', () => {
+        // Toggle Active Category
+        menuCategories.forEach(btn => btn.classList.remove('active'));
+        categoryBtn.classList.add('active');
+
+        // Show Skeleton State
+        const targetCategory = categoryBtn.getAttribute('data-category');
+        showMenuSkeletons();
+
+        setTimeout(() => {
+          filterMenuItems(targetCategory);
+        }, 800); // Shimmer duration
+      });
+    });
+  }
+
+  function showMenuSkeletons() {
+    const originalContent = menuItemsContainer.innerHTML;
+    menuItemsContainer.setAttribute('data-original-html', originalContent);
+    
+    let skeletonHtml = '';
+    for (let i = 0; i < 6; i++) {
+      skeletonHtml += `
+        <div class="col-md-6 col-lg-4">
+          <div class="skeleton-card">
+            <div class="skeleton-img skeleton-shimmer"></div>
+            <div class="skeleton-title skeleton-shimmer"></div>
+            <div class="skeleton-text skeleton-shimmer"></div>
+            <div class="skeleton-text skeleton-shimmer" style="width: 85%;"></div>
+            <div class="skeleton-price skeleton-shimmer"></div>
+          </div>
+        </div>
+      `;
+    }
+    menuItemsContainer.innerHTML = skeletonHtml;
+  }
+
+  function filterMenuItems(category) {
+    const originalHtml = menuItemsContainer.getAttribute('data-original-html');
+    if (!originalHtml) return;
+
+    // Restore items
+    menuItemsContainer.innerHTML = originalHtml;
+    const items = menuItemsContainer.querySelectorAll('.food-item-col');
+    
+    items.forEach(item => {
+      const itemCategory = item.getAttribute('data-item-category');
+      if (category === 'all' || itemCategory === category) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+
+    // Re-initialize hover/clicks inside grid
+    const newFavs = menuItemsContainer.querySelectorAll('.btn-favorite');
+    newFavs.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        btn.classList.toggle('active');
+        const heartIcon = btn.querySelector('i');
+        if (heartIcon) {
+          heartIcon.className = btn.classList.contains('active') ? 'bi bi-heart-fill' : 'bi bi-heart';
+        }
+      });
+    });
+  }
+});

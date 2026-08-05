@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Menu | Slice & Sizzle Gourmet Selection</title>
+  <meta name="description" content="Explore Slice & Sizzle's handcrafted menu featuring sourdough pizzas, angus burgers, creamy pastas, organic wraps, and fresh cold beverages.">
+  
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Stylesheets -->
+  <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- Header / Navigation Bar -->
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-fire"></i> Slice & Sizzle
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavbar" aria-controls="mobileNavbar" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Home</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html">Home 1 (Appetizing Hero)</a></li>
+                <li><a class="dropdown-item" href="home-2.html">Home 2 (Pizza Builder)</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link active" href="menu.html">Menu</a></li>
+            <li class="nav-item"><a class="nav-link" href="deals.html">Deals</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Pages</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="about.html">About Us</a></li>
+                <li><a class="dropdown-item" href="chefs.html">Our Chefs</a></li>
+                <li><a class="dropdown-item" href="gallery.html">Gallery</a></li>
+                <li><a class="dropdown-item" href="coming-soon.html">Coming Soon</a></li>
+                <li><a class="dropdown-item" href="404.html">404 Error Page</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          
+          <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-outline-custom" id="rtl-toggle-btn" aria-label="Toggle RTL Mode">RTL</button>
+            <button class="btn btn-outline-custom" id="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+              <i class="bi bi-moon-stars-fill"></i>
+            </button>
+            <a href="menu.html" class="btn btn-primary-custom">Order Now</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNavbar" aria-labelledby="mobileNavbarLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="mobileNavbarLabel"><i class="bi bi-fire text-danger"></i> Slice & Sizzle</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="navbar-nav justify-content-end flex-grow-1 pe-3 mb-4">
+        <li class="nav-item mb-2"><a class="nav-link" href="index.html">Home 1 (Appetizing)</a></li>
+        <li class="nav-item mb-2"><a class="nav-link" href="home-2.html">Home 2 (Pizza Builder)</a></li>
+        <li class="nav-item mb-2"><a class="nav-link active" href="menu.html">Menu</a></li>
+        <li class="nav-item mb-2"><a class="nav-link" href="deals.html">Deals</a></li>
+        <li class="nav-item mb-2"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item mb-2"><a class="nav-link" href="chefs.html">Our Chefs</a></li>
+        <li class="nav-item mb-2"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item mb-2"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex flex-column gap-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <span>Theme Mode</span>
+          <button class="btn btn-outline-custom w-50" onclick="document.getElementById('theme-toggle-btn').click();">Switch</button>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span>Direction</span>
+          <button class="btn btn-outline-custom w-50" onclick="document.getElementById('rtl-toggle-btn').click();">LTR/RTL</button>
+        </div>
+        <a href="menu.html" class="btn btn-primary-custom w-100">Order Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE HERO BANNER -->
+  <section class="section-padding text-center position-relative" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('assets/images/hero-pizza.jpg') no-repeat center center/cover; margin-top: 80px; padding: 120px 0;">
+    <div class="container text-white py-4">
+      <h1 class="display-3 fw-bold mb-3">Our Gastronomic Menu</h1>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb justify-content-center mb-0">
+          <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+          <li class="breadcrumb-item text-white active" aria-current="page">Menu</li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section class="section-padding bg-theme-primary">
+    <div class="container">
+      
+      <!-- Category Filter Tabs -->
+      <div class="d-flex flex-wrap justify-content-center gap-3 mb-5" data-aos="fade-up">
+        <button class="btn btn-outline-custom menu-category-filter active" data-category="all">All Items</button>
+        <button class="btn btn-outline-custom menu-category-filter" data-category="pizza">Pizzas</button>
+        <button class="btn btn-outline-custom menu-category-filter" data-category="burger">Burgers</button>
+        <button class="btn btn-outline-custom menu-category-filter" data-category="pasta">Pasta</button>
+        <button class="btn btn-outline-custom menu-category-filter" data-category="wrap">Wraps</button>
+        <button class="btn btn-outline-custom menu-category-filter" data-category="sides">Sides</button>
+        <button class="btn btn-outline-custom menu-category-filter" data-category="desserts">Desserts</button>
+        <button class="btn btn-outline-custom menu-category-filter" data-category="drinks">Drinks</button>
+      </div>
+
+      <!-- Food Menu Grid Container -->
+      <div class="row g-4" id="menu-items-grid">
+        
+        <!-- ITEM 1: Pepperoni Pizza -->
+        <div class="col-md-6 col-lg-4 food-item-col" data-item-category="pizza" data-aos="fade-up">
+          <div class="food-card">
+            <div class="food-card-img-wrapper">
+              <img src="assets/images/pizza-2.jpg" alt="Pepperoni Supreme" class="food-card-img">
+              <div class="food-card-badges">
+                <span class="food-card-badge badge-popular">Popular</span>
+                <span class="food-card-badge badge-offer">15% OFF</span>
+              </div>
+              <button class="btn-favorite" aria-label="Favorite"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="food-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="food-card-title mb-0"><a href="menu-details.html">Pepperoni Supreme</a></h5>
+                <span class="small text-muted"><i class="bi bi-fire text-danger"></i> 850 kcal</span>
+              </div>
+              <p class="food-card-desc">Gourmet beef pepperoni, organic fresh mozzarella, house tomato sauce, dried oregano leaves.</p>
+              <div class="food-card-meta">
+                <span class="food-card-price"><span>$14.99</span>$12.74</span>
+                <a href="menu-details.html" class="btn-add-order"><i class="bi bi-plus"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 2: Truffle Burger -->
+        <div class="col-md-6 col-lg-4 food-item-col" data-item-category="burger" data-aos="fade-up" data-aos-delay="100">
+          <div class="food-card">
+            <div class="food-card-img-wrapper">
+              <img src="assets/images/burger-1.jpg" alt="Truffle Beef Burger" class="food-card-img">
+              <div class="food-card-badges">
+                <span class="food-card-badge badge-popular">Top Selling</span>
+              </div>
+              <button class="btn-favorite" aria-label="Favorite"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="food-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="food-card-title mb-0"><a href="menu-details.html">Truffle Beef Burger</a></h5>
+                <span class="small text-muted"><i class="bi bi-fire text-danger"></i> 920 kcal</span>
+              </div>
+              <p class="food-card-desc">Prime aged beef patty, caramelized onion relish, garlic black truffle aioli, toasted brioche bun.</p>
+              <div class="food-card-meta">
+                <span class="food-card-price">$10.99</span>
+                <a href="menu-details.html" class="btn-add-order"><i class="bi bi-plus"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 3: Truffle Mushroom Pasta -->
+        <div class="col-md-6 col-lg-4 food-item-col" data-item-category="pasta" data-aos="fade-up" data-aos-delay="200">
+          <div class="food-card">
+            <div class="food-card-img-wrapper">
+              <img src="assets/images/pasta-1.jpg" alt="Truffle Mushroom Pasta" class="food-card-img">
+              <div class="food-card-badges">
+                <span class="food-card-badge badge-veg">Veg</span>
+              </div>
+              <button class="btn-favorite" aria-label="Favorite"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="food-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="food-card-title mb-0"><a href="menu-details.html">Truffle Mushroom Pasta</a></h5>
+                <span class="small text-muted"><i class="bi bi-fire text-danger"></i> 700 kcal</span>
+              </div>
+              <p class="food-card-desc">Tagliatelle pasta sheets, wild portobello mushrooms, garlic cream sauce, shaved parmesan.</p>
+              <div class="food-card-meta">
+                <span class="food-card-price">$13.50</span>
+                <a href="menu-details.html" class="btn-add-order"><i class="bi bi-plus"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 4: Basil Margherita Pizza -->
+        <div class="col-md-6 col-lg-4 food-item-col" data-item-category="pizza" data-aos="fade-up">
+          <div class="food-card">
+            <div class="food-card-img-wrapper">
+              <img src="assets/images/pizza-3.jpg" alt="Basil Margherita" class="food-card-img">
+              <div class="food-card-badges">
+                <span class="food-card-badge badge-veg">Veg</span>
+                <span class="food-card-badge badge-popular">Classic</span>
+              </div>
+              <button class="btn-favorite" aria-label="Favorite"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="food-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="food-card-title mb-0"><a href="menu-details.html">Basil Margherita</a></h5>
+                <span class="small text-muted"><i class="bi bi-fire text-danger"></i> 620 kcal</span>
+              </div>
+              <p class="food-card-desc">San Marzano organic tomatoes, buffalo mozzarella cubes, virgin olive oil drizzle, sweet basil.</p>
+              <div class="food-card-meta">
+                <span class="food-card-price">$11.25</span>
+                <a href="menu-details.html" class="btn-add-order"><i class="bi bi-plus"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 5: Club Sandwich Wrap -->
+        <div class="col-md-6 col-lg-4 food-item-col" data-item-category="wrap" data-aos="fade-up" data-aos-delay="100">
+          <div class="food-card">
+            <div class="food-card-img-wrapper">
+              <img src="assets/images/wrap-1.jpg" alt="Club Wrap" class="food-card-img">
+              <div class="food-card-badges">
+                <span class="food-card-badge badge-popular">New</span>
+              </div>
+              <button class="btn-favorite" aria-label="Favorite"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="food-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="food-card-title mb-0"><a href="menu-details.html">Toast Club Wrap</a></h5>
+                <span class="small text-muted"><i class="bi bi-fire text-danger"></i> 580 kcal</span>
+              </div>
+              <p class="food-card-desc">Grilled chicken breast, crispy bacon strips, fresh organic lettuce, honey mustard dressing.</p>
+              <div class="food-card-meta">
+                <span class="food-card-price">$9.99</span>
+                <a href="menu-details.html" class="btn-add-order"><i class="bi bi-plus"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 6: Crispy Fries -->
+        <div class="col-md-6 col-lg-4 food-item-col" data-item-category="sides" data-aos="fade-up" data-aos-delay="200">
+          <div class="food-card">
+            <div class="food-card-img-wrapper">
+              <img src="assets/images/sides-1.jpg" alt="Golden French Fries" class="food-card-img">
+              <div class="food-card-badges">
+                <span class="food-card-badge badge-veg">Veg</span>
+              </div>
+              <button class="btn-favorite" aria-label="Favorite"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="food-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="food-card-title mb-0"><a href="menu-details.html">Salted French Fries</a></h5>
+                <span class="small text-muted"><i class="bi bi-fire text-danger"></i> 380 kcal</span>
+              </div>
+              <p class="food-card-desc">Double-fried organic potato sticks seasoned with sea salt crystals and fresh thyme sprigs.</p>
+              <div class="food-card-meta">
+                <span class="food-card-price">$4.50</span>
+                <a href="menu-details.html" class="btn-add-order"><i class="bi bi-plus"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 7: Chocolate Doughnuts -->
+        <div class="col-md-6 col-lg-4 food-item-col" data-item-category="desserts" data-aos="fade-up">
+          <div class="food-card">
+            <div class="food-card-img-wrapper">
+              <img src="assets/images/dessert-1.jpg" alt="Belgian Doughnuts" class="food-card-img">
+              <div class="food-card-badges">
+                <span class="food-card-badge badge-popular">Sweet</span>
+              </div>
+              <button class="btn-favorite" aria-label="Favorite"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="food-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="food-card-title mb-0"><a href="menu-details.html">Belgian Doughnuts</a></h5>
+                <span class="small text-muted"><i class="bi bi-fire text-danger"></i> 490 kcal</span>
+              </div>
+              <p class="food-card-desc">Oven-baked dough rings glazed with hot dark Belgian chocolate fudge and cocoa dust.</p>
+              <div class="food-card-meta">
+                <span class="food-card-price">$6.75</span>
+                <a href="menu-details.html" class="btn-add-order"><i class="bi bi-plus"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ITEM 8: Fruit Smoothie -->
+        <div class="col-md-6 col-lg-4 food-item-col" data-item-category="drinks" data-aos="fade-up" data-aos-delay="100">
+          <div class="food-card">
+            <div class="food-card-img-wrapper">
+              <img src="assets/images/drink-1.jpg" alt="Fresh Fruit Smoothie" class="food-card-img">
+              <div class="food-card-badges">
+                <span class="food-card-badge badge-veg">Veg</span>
+                <span class="food-card-badge badge-popular">Healthy</span>
+              </div>
+              <button class="btn-favorite" aria-label="Favorite"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="food-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="food-card-title mb-0"><a href="menu-details.html">Berry Blend Smoothie</a></h5>
+                <span class="small text-muted"><i class="bi bi-fire text-danger"></i> 190 kcal</span>
+              </div>
+              <p class="food-card-desc">A blended mix of cold strawberries, organic blueberries, banana chunks, and fresh almond milk.</p>
+              <div class="food-card-meta">
+                <span class="food-card-price">$5.25</span>
+                <a href="menu-details.html" class="btn-add-order"><i class="bi bi-plus"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="footer-logo" href="index.html">
+            <i class="bi bi-fire"></i> Slice & Sizzle
+          </a>
+          <p class="text-muted mb-4">
+            A premium local restaurant dedicated to bringing you the ultimate fast-food luxury. Baked with love and sourdough bases.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="footer-title">Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Full Menu</a></li>
+            <li><a href="deals.html">Promo Deals</a></li>
+            <li><a href="about.html">About Restaurant</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="footer-title">Popular Items</h5>
+          <ul class="footer-links">
+            <li><a href="menu.html">Pepperoni Supreme</a></li>
+            <li><a href="menu.html">Beef Truffle Burger</a></li>
+            <li><a href="menu.html">Basil Margherita</a></li>
+            <li><a href="menu.html">Crispy French Fries</a></li>
+            <li><a href="menu.html">Gluten-Free Crusts</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <h5 class="footer-title">Instagram Gallery</h5>
+          <div class="instagram-grid mb-4">
+            <div class="instagram-grid-item">
+              <a href="assets/images/hero-pizza.jpg" class="glightbox" data-gallery="instagram">
+                <img src="assets/images/hero-pizza.jpg" alt="Instagram food post 1">
+              </a>
+            </div>
+            <div class="instagram-grid-item">
+              <a href="assets/images/burger-1.jpg" class="glightbox" data-gallery="instagram">
+                <img src="assets/images/burger-1.jpg" alt="Instagram food post 2">
+              </a>
+            </div>
+            <div class="instagram-grid-item">
+              <a href="assets/images/pasta-1.jpg" class="glightbox" data-gallery="instagram">
+                <img src="assets/images/pasta-1.jpg" alt="Instagram food post 3">
+              </a>
+            </div>
+            <div class="instagram-grid-item">
+              <a href="assets/images/pizza-2.jpg" class="glightbox" data-gallery="instagram">
+                <img src="assets/images/pizza-2.jpg" alt="Instagram food post 4">
+              </a>
+            </div>
+            <div class="instagram-grid-item">
+              <a href="assets/images/pizza-3.jpg" class="glightbox" data-gallery="instagram">
+                <img src="assets/images/pizza-3.jpg" alt="Instagram food post 5">
+              </a>
+            </div>
+            <div class="instagram-grid-item">
+              <a href="assets/images/kitchen-1.jpg" class="glightbox" data-gallery="instagram">
+                <img src="assets/images/kitchen-1.jpg" alt="Instagram food post 6">
+              </a>
+            </div>
+          </div>
+          
+          <h6 class="fw-bold mb-2">Subscribe Newsletter</h6>
+          <form class="needs-validation d-flex gap-2" novalidate>
+            <input type="email" class="form-control rounded-pill border-color px-3" placeholder="Your Email Address" required>
+            <button class="btn btn-primary-custom py-2" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
+        <p class="mb-0">&copy; 2026 Slice & Sizzle. All Rights Reserved. Crafted for premium resale.</p>
+        <p class="mb-0">Designed for luxury fast food experiences.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Switchers and Scroll Actions -->
+  <div class="floating-actions">
+    <button class="btn-floating btn-back-to-top" id="back-to-top-btn" aria-label="Back to Top">
+      <i class="bi bi-arrow-up-short"></i>
+    </button>
+  </div>
+
+  <!-- JavaScript CDN Plugins -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

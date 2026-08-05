@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opening Soon | Slice & Sizzle Sourdough Hearth</title>
+  <meta name="description" content="Our wood-fire ovens are heating up! Slice & Sizzle restaurant is opening soon. Subscribe to get coupon codes and opening event invites.">
+  
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Stylesheets -->
+  <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body class="d-flex align-items-center justify-content-center" style="min-height: 100vh; background-color: var(--bg-primary);">
+
+  <!-- Floating background glow elements -->
+  <div class="position-absolute top-10 start-10 bg-danger opacity-10 rounded-circle" style="width: 250px; height: 250px; filter: blur(50px); pointer-events: none;"></div>
+  <div class="position-absolute bottom-10 end-10 bg-warning opacity-10 rounded-circle" style="width: 300px; height: 300px; filter: blur(60px); pointer-events: none;"></div>
+
+  <div class="container text-center py-5 position-relative" style="z-index: 2;">
+    <div class="row justify-content-center">
+      <div class="col-md-9 col-lg-7">
+        
+        <!-- Logo -->
+        <div class="mb-4">
+          <h2 class="fw-extrabold text-danger display-6"><i class="bi bi-fire text-warning"></i> Slice & Sizzle</h2>
+        </div>
+
+        <h1 class="display-4 fw-extrabold text-white mb-3">Our Ovens Are Heating Up!</h1>
+        <p class="lead text-muted mb-5">
+          We are busy putting the final touches on our new gourmet sourdough pizza lounge. Sizzling wood-fired pies and crispy angus beef burgers are heading your way soon.
+        </p>
+
+        <!-- Ticking Countdown -->
+        <div class="d-flex justify-content-center gap-3 gap-md-4 mb-5 text-center">
+          <div class="p-3 bg-theme-secondary border border-color rounded-lg shadow-sm" style="min-width: 80px;">
+            <h2 class="display-5 fw-bold text-danger mb-0" id="coming-days">00</h2>
+            <small class="text-muted text-uppercase">Days</small>
+          </div>
+          <div class="p-3 bg-theme-secondary border border-color rounded-lg shadow-sm" style="min-width: 80px;">
+            <h2 class="display-5 fw-bold text-danger mb-0" id="coming-hours">00</h2>
+            <small class="text-muted text-uppercase">Hours</small>
+          </div>
+          <div class="p-3 bg-theme-secondary border border-color rounded-lg shadow-sm" style="min-width: 80px;">
+            <h2 class="display-5 fw-bold text-danger mb-0" id="coming-minutes">00</h2>
+            <small class="text-muted text-uppercase">Mins</small>
+          </div>
+          <div class="p-3 bg-theme-secondary border border-color rounded-lg shadow-sm" style="min-width: 80px;">
+            <h2 class="display-5 fw-bold text-danger mb-0" id="coming-seconds">00</h2>
+            <small class="text-muted text-uppercase">Secs</small>
+          </div>
+        </div>
+
+        <!-- Newsletter Subscription Form -->
+        <div class="p-4 p-md-5 rounded-lg bg-theme-secondary border border-color mb-5">
+          <h5 class="fw-bold text-white mb-2"><i class="bi bi-envelope-open-fill text-warning me-2"></i> Get Notified on Grand Opening</h5>
+          <p class="text-muted small mb-4">Subscribe to receive a 25% Off grand opening voucher and early VIP party invitations.</p>
+          
+          <form class="needs-validation d-flex flex-column flex-sm-row gap-2" novalidate>
+            <input type="email" class="form-control rounded-pill border-color bg-theme-primary text-white px-4" placeholder="Your Email Address" required style="height: 55px;">
+            <button class="btn btn-primary-custom px-4" type="submit" style="height: 55px;">Keep Me Updated</button>
+          </form>
+        </div>
+
+        <!-- Social Connections -->
+        <h6 class="text-muted small text-uppercase mb-3">Connect With Our Chefs</h6>
+        <div class="d-flex justify-content-center gap-3">
+          <a href="#" class="footer-social-link"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="footer-social-link"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="footer-social-link"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="footer-social-link"><i class="bi bi-youtube"></i></a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Switchers (Hidden visually but initialized for system coherence) -->
+  <div class="floating-actions" style="display: none;">
+    <button class="btn-floating" id="rtl-toggle-btn"></button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <!-- Page specific countdown script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Countdown Timer: Set targeted launch date (15 days from now)
+      const launchDate = new Date();
+      launchDate.setDate(launchDate.getDate() + 15);
+      
+      function updateLaunchCountdown() {
+        const now = new Date().getTime();
+        const delta = launchDate - now;
+
+        if (delta < 0) {
+          clearInterval(launchInterval);
+          return;
+        }
+
+        const days = Math.floor(delta / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((delta % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((delta % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((delta % (1000 * 60)) / 1000);
+
+        document.getElementById('coming-days').textContent = days < 10 ? '0' + days : days;
+        document.getElementById('coming-hours').textContent = hours < 10 ? '0' + hours : hours;
+        document.getElementById('coming-minutes').textContent = minutes < 10 ? '0' + minutes : minutes;
+        document.getElementById('coming-seconds').textContent = seconds < 10 ? '0' + seconds : seconds;
+      }
+      
+      const launchInterval = setInterval(updateLaunchCountdown, 1000);
+      updateLaunchCountdown();
+    });
+  </script>
+</body>
+</html>

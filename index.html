@@ -1,1 +1,718 @@
-test
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slice & Sizzle | Premium Pizza & Fast Food Restaurant</title>
+  <meta name="description" content="Savor premium handcrafted pizzas, organic ingredient burgers, gourmet pastas, and fresh sides at Slice & Sizzle. Experience luxury fast food dining.">
+  <meta name="keywords" content="pizza, fast food, restaurant, gourmet burgers, delivery, takeaway, organic pizza">
+  
+  <!-- Open Graph / SEO -->
+  <meta property="og:title" content="Slice & Sizzle | Premium Pizza & Fast Food">
+  <meta property="og:description" content="Experience world-class gourmet pizzas and burgers baked to perfection. Order dine-in, takeaway, or express delivery.">
+  <meta property="og:image" content="assets/images/hero-pizza.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Schema.json Markup Ready -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Slice & Sizzle",
+    "image": "assets/images/hero-pizza.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "742 Gourmet Avenue",
+      "addressLocality": "Food City",
+      "postalCode": "90210",
+      "addressRegion": "CA"
+    },
+    "telephone": "+18005557766",
+    "priceRange": "$$",
+    "servesCuisine": ["Pizza", "Burgers", "Pasta", "Fast Food"],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "11:00",
+        "closes": "23:00"
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <!-- Stylesheets -->
+  <link id="bootstrap-css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- Header / Navigation Bar -->
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-fire"></i> Slice & Sizzle
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNavbar" aria-controls="mobileNavbar" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Home</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item active" href="index.html">Home 1 (Appetizing Hero)</a></li>
+                <li><a class="dropdown-item" href="home-2.html">Home 2 (Pizza Builder)</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+            <li class="nav-item"><a class="nav-link" href="deals.html">Deals</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Pages</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="about.html">About Us</a></li>
+                <li><a class="dropdown-item" href="chefs.html">Our Chefs</a></li>
+                <li><a class="dropdown-item" href="gallery.html">Gallery</a></li>
+                <li><a class="dropdown-item" href="coming-soon.html">Coming Soon</a></li>
+                <li><a class="dropdown-item" href="404.html">404 Error Page</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          </ul>
+          
+          <div class="d-flex align-items-center gap-3">
+            <button class="btn btn-outline-custom" id="rtl-toggle-btn" aria-label="Toggle RTL Mode">RTL</button>
+            <button class="btn btn-outline-custom" id="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+              <i class="bi bi-moon-stars-fill"></i>
+            </button>
+            <a href="menu.html" class="btn btn-primary-custom">Order Now</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Offcanvas -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="mobileNavbar" aria-labelledby="mobileNavbarLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="mobileNavbarLabel"><i class="bi bi-fire text-danger"></i> Slice & Sizzle</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="navbar-nav justify-content-end flex-grow-1 pe-3 mb-4">
+        <li class="nav-item mb-2"><a class="nav-link active" href="index.html">Home 1 (Appetizing)</a></li>
+        <li class="nav-item mb-2"><a class="nav-link" href="home-2.html">Home 2 (Pizza Builder)</a></li>
+        <li class="nav-item mb-2"><a class="nav-link" href="menu.html">Menu</a></li>
+        <li class="nav-item mb-2"><a class="nav-link" href="deals.html">Deals</a></li>
+        <li class="nav-item mb-2"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item mb-2"><a class="nav-link" href="chefs.html">Our Chefs</a></li>
+        <li class="nav-item mb-2"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item mb-2"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+      <div class="d-flex flex-column gap-3">
+        <div class="d-flex justify-content-between align-items-center">
+          <span>Theme Mode</span>
+          <button class="btn btn-outline-custom w-50" id="theme-toggle-mobile" onclick="document.getElementById('theme-toggle-btn').click();">Switch</button>
+        </div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span>Direction</span>
+          <button class="btn btn-outline-custom w-50" id="rtl-toggle-mobile" onclick="document.getElementById('rtl-toggle-btn').click();">LTR/RTL</button>
+        </div>
+        <a href="menu.html" class="btn btn-primary-custom w-100">Order Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SECTIONS -->
+
+  <!-- SECTION 1: Premium Hero -->
+  <section class="section-padding overflow-hidden position-relative" style="background: radial-gradient(circle at 70% 30%, var(--bg-tertiary) 0%, var(--bg-primary) 70%); margin-top: 80px;">
+
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="badge bg-danger text-white rounded-pill px-3 py-2"><i class="bi bi-lightning-charge-fill"></i> Free Express Delivery</span>
+            <span class="text-warning"><i class="bi bi-star-fill"></i> 4.9 (2.4k+ Reviews)</span>
+          </div>
+          <h1 class="display-3 fw-extrabold mb-4" style="line-height: 1.15;">
+            Crafted with Love, Baked to <span class="text-danger">Perfection.</span>
+          </h1>
+          <p class="lead text-muted mb-5">
+            Indulge in artisanal wood-fired pizzas made with 100% organic sourdough, handcrafted sauces, and imported buffalo mozzarella. Fast delivery straight to your doorstep.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-5">
+            <a href="menu.html" class="btn btn-primary-custom"><i class="bi bi-cart"></i> View Full Menu</a>
+            <a href="deals.html" class="btn btn-secondary-custom"><i class="bi bi-tag"></i> Weekend Deals</a>
+          </div>
+          <div class="row g-4 border-top border-color pt-4">
+            <div class="col-sm-6 d-flex align-items-center gap-3">
+              <div class="fs-1 text-danger"><i class="bi bi-clock-history"></i></div>
+              <div>
+                <h6 class="fw-bold mb-1">Kitchen Hours</h6>
+                <p class="text-muted small mb-0">11:00 AM - 11:00 PM Daily</p>
+              </div>
+            </div>
+            <div class="col-sm-6 d-flex align-items-center gap-3">
+              <div class="fs-1 text-success"><i class="bi bi-shield-check"></i></div>
+              <div>
+                <h6 class="fw-bold mb-1">100% Hygienic</h6>
+                <p class="text-muted small mb-0">Grade-A Kitchen Standards</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-6 mt-5 mt-lg-0 text-center position-relative" data-aos="zoom-in" data-aos-delay="200">
+          <div class="position-relative d-inline-block">
+            <!-- Back glow background -->
+            <div class="position-absolute translate-middle top-50 start-50 bg-danger opacity-10 rounded-circle" style="width: 450px; height: 450px; filter: blur(60px); z-index: -1;"></div>
+            <!-- Main Hero Image -->
+            <img src="assets/images/hero-pizza.jpg" alt="Fresh artisan pizza" class="img-fluid rounded-circle shadow-lg spin-hover" style="border: 12px solid var(--bg-secondary); width: 85%; transform: rotate(-5deg); transition: transform 20s linear infinite;">
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Featured Food Categories -->
+  <section class="section-padding bg-theme-secondary">
+    <div class="container">
+      <div class="section-title-wrapper text-center">
+        <span class="section-subtitle">What's Cooking?</span>
+        <h2 class="section-title">Explore Categories</h2>
+      </div>
+      
+      <!-- Swiper Slider Container -->
+      <div class="swiper categorySwiper py-4">
+        <div class="swiper-wrapper">
+          <!-- Pizza -->
+          <div class="swiper-slide">
+            <a href="menu.html" class="category-card">
+              <div class="category-img-wrapper">
+                <img src="assets/images/hero-pizza.jpg" alt="Pizza" class="img-fluid">
+              </div>
+              <h5 class="category-name">Wood Fired Pizza</h5>
+              <span class="category-count">18 Items</span>
+            </a>
+          </div>
+          <!-- Burgers -->
+          <div class="swiper-slide">
+            <a href="menu.html" class="category-card">
+              <div class="category-img-wrapper">
+                <img src="assets/images/burger-1.jpg" alt="Burger" class="img-fluid">
+              </div>
+              <h5 class="category-name">Gourmet Burger</h5>
+              <span class="category-count">12 Items</span>
+            </a>
+          </div>
+          <!-- Pasta -->
+          <div class="swiper-slide">
+            <a href="menu.html" class="category-card">
+              <div class="category-img-wrapper">
+                <img src="assets/images/pasta-1.jpg" alt="Pasta" class="img-fluid">
+              </div>
+              <h5 class="category-name">Creamy Pasta</h5>
+              <span class="category-count">8 Items</span>
+            </a>
+          </div>
+          <!-- Wraps -->
+          <div class="swiper-slide">
+            <a href="menu.html" class="category-card">
+              <div class="category-img-wrapper">
+                <img src="assets/images/wrap-1.jpg" alt="Wraps" class="img-fluid">
+              </div>
+              <h5 class="category-name">Grilled Wraps</h5>
+              <span class="category-count">10 Items</span>
+            </a>
+          </div>
+          <!-- Sides -->
+          <div class="swiper-slide">
+            <a href="menu.html" class="category-card">
+              <div class="category-img-wrapper">
+                <img src="assets/images/sides-1.jpg" alt="Sides" class="img-fluid">
+              </div>
+              <h5 class="category-name">Golden Sides</h5>
+              <span class="category-count">14 Items</span>
+            </a>
+          </div>
+          <!-- Desserts -->
+          <div class="swiper-slide">
+            <a href="menu.html" class="category-card">
+              <div class="category-img-wrapper">
+                <img src="assets/images/dessert-1.jpg" alt="Desserts" class="img-fluid">
+              </div>
+              <h5 class="category-name">Sweet Desserts</h5>
+              <span class="category-count">9 Items</span>
+            </a>
+          </div>
+          <!-- Drinks -->
+          <div class="swiper-slide">
+            <a href="menu.html" class="category-card">
+              <div class="category-img-wrapper">
+                <img src="assets/images/drink-1.jpg" alt="Drinks" class="img-fluid">
+              </div>
+              <h5 class="category-name">Cold Drinks</h5>
+              <span class="category-count">6 Items</span>
+            </a>
+          </div>
+        </div>
+        <!-- Pagination -->
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Best Seller Menu -->
+  <section class="section-padding bg-theme-primary">
+    <div class="container">
+      <div class="section-title-wrapper d-flex justify-content-between align-items-end flex-wrap gap-4">
+        <div>
+          <span class="section-subtitle">Hot & Fresh</span>
+          <h2 class="section-title mb-0">Our Best Sellers</h2>
+        </div>
+        <a href="menu.html" class="btn btn-outline-custom">View All Menu</a>
+      </div>
+
+      <div class="row g-4">
+        <!-- Card 1 -->
+        <div class="col-md-6 col-lg-3" data-aos="fade-up">
+          <div class="food-card">
+            <div class="food-card-img-wrapper">
+              <img src="assets/images/pizza-2.jpg" alt="Pepperoni Pizza" class="food-card-img">
+              <div class="food-card-badges">
+                <span class="food-card-badge badge-offer">15% OFF</span>
+                <span class="food-card-badge badge-popular">Popular</span>
+              </div>
+              <button class="btn-favorite" aria-label="Add to Favorites"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="food-card-body">
+              <h5 class="food-card-title"><a href="menu-details.html">Pepperoni Supreme</a></h5>
+              <p class="food-card-desc">Gourmet beef pepperoni, fresh mozzarella cheese, organic house tomato sauce.</p>
+              <div class="food-card-meta">
+                <span class="food-card-price"><span>$14.99</span>$12.74</span>
+                <a href="menu-details.html" class="btn-add-order" aria-label="Add to cart"><i class="bi bi-plus"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Card 2 -->
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="food-card">
+            <div class="food-card-img-wrapper">
+              <img src="assets/images/burger-1.jpg" alt="Gourmet Burger" class="food-card-img">
+              <div class="food-card-badges">
+                <span class="food-card-badge badge-popular">Popular</span>
+              </div>
+              <button class="btn-favorite" aria-label="Add to Favorites"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="food-card-body">
+              <h5 class="food-card-title"><a href="menu-details.html">Truffle Beef Burger</a></h5>
+              <p class="food-card-desc">Aged angus beef patty, black truffle mayo, caramelized onion jam, soft brioche.</p>
+              <div class="food-card-meta">
+                <span class="food-card-price">$10.99</span>
+                <a href="menu-details.html" class="btn-add-order" aria-label="Add to cart"><i class="bi bi-plus"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="food-card">
+            <div class="food-card-img-wrapper">
+              <img src="assets/images/pasta-1.jpg" alt="Alfredo Pasta" class="food-card-img">
+              <div class="food-card-badges">
+                <span class="food-card-badge badge-veg">Veg</span>
+              </div>
+              <button class="btn-favorite" aria-label="Add to Favorites"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="food-card-body">
+              <h5 class="food-card-title"><a href="menu-details.html">Truffle Mushroom Pasta</a></h5>
+              <p class="food-card-desc">Tagliatelle pasta, wild forest mushrooms, rich heavy garlic cream sauce, parsley.</p>
+              <div class="food-card-meta">
+                <span class="food-card-price">$13.50</span>
+                <a href="menu-details.html" class="btn-add-order" aria-label="Add to cart"><i class="bi bi-plus"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="food-card">
+            <div class="food-card-img-wrapper">
+              <img src="assets/images/pizza-3.jpg" alt="Margherita Pizza" class="food-card-img">
+              <div class="food-card-badges">
+                <span class="food-card-badge badge-veg">Veg</span>
+                <span class="food-card-badge badge-popular">Classic</span>
+              </div>
+              <button class="btn-favorite" aria-label="Add to Favorites"><i class="bi bi-heart"></i></button>
+            </div>
+            <div class="food-card-body">
+              <h5 class="food-card-title"><a href="menu-details.html">Basil Margherita</a></h5>
+              <p class="food-card-desc">San Marzano tomatoes, fresh hand-torn basil, olive oil, organic fresh mozzarella.</p>
+              <div class="food-card-meta">
+                <span class="food-card-price">$11.25</span>
+                <a href="menu-details.html" class="btn-add-order" aria-label="Add to cart"><i class="bi bi-plus"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Combo Deals & Countdown -->
+  <section class="section-padding bg-theme-secondary">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-right">
+          <span class="section-subtitle">Save Big Today</span>
+          <h2 class="section-title">Limited Time Combo Deals</h2>
+          <p class="text-muted mb-4">
+            Order our curated feast packs crafted specifically for group hangouts, game nights, or family weekends. Save up to 35% compared to individual ordering. Grab them before time runs out!
+          </p>
+          
+          <!-- Live Countdown Timer -->
+          <div class="d-flex gap-3 mb-5 text-center">
+            <div class="bg-primary text-white p-3 rounded-lg shadow-sm" style="min-width: 70px;">
+              <h3 class="fw-bold mb-0" id="days">02</h3>
+              <small class="text-white-50">Days</small>
+            </div>
+            <div class="bg-primary text-white p-3 rounded-lg shadow-sm" style="min-width: 70px;">
+              <h3 class="fw-bold mb-0" id="hours">14</h3>
+              <small class="text-white-50">Hours</small>
+            </div>
+            <div class="bg-primary text-white p-3 rounded-lg shadow-sm" style="min-width: 70px;">
+              <h3 class="fw-bold mb-0" id="minutes">45</h3>
+              <small class="text-white-50">Mins</small>
+            </div>
+            <div class="bg-primary text-white p-3 rounded-lg shadow-sm" style="min-width: 70px;">
+              <h3 class="fw-bold mb-0" id="seconds">18</h3>
+              <small class="text-white-50">Secs</small>
+            </div>
+          </div>
+          
+          <a href="deals.html" class="btn btn-primary-custom">Claim Your Offer</a>
+        </div>
+        
+        <div class="col-lg-7">
+          <div class="row g-4">
+            <!-- Combo Pack 1 -->
+            <div class="col-sm-6" data-aos="fade-up">
+              <div class="combo-card">
+                <div class="combo-header">
+                  <span class="combo-badge">Family Meal</span>
+                  <h4 class="fw-bold mb-0">Weekend Feast Pack</h4>
+                  <div class="combo-price-bubble">
+                    <span class="currency">$</span>
+                    <span class="price-val">29</span>
+                  </div>
+                </div>
+                <div class="combo-body">
+                  <ul class="combo-list">
+                    <li><i class="bi bi-check-circle-fill"></i> 2x Medium Sourdough Pizza</li>
+                    <li><i class="bi bi-check-circle-fill"></i> 1x Loaded Potato Wedges</li>
+                    <li><i class="bi bi-check-circle-fill"></i> 1x Soft Chocolate Fudge</li>
+                    <li><i class="bi bi-check-circle-fill"></i> 1x Coca Cola 1.5L Bottle</li>
+                  </ul>
+                  <a href="menu.html" class="btn btn-outline-custom w-100 mt-auto">Order Pack Now</a>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Combo Pack 2 -->
+            <div class="col-sm-6" data-aos="fade-up" data-aos-delay="150">
+              <div class="combo-card">
+                <div class="combo-header">
+                  <span class="combo-badge">Duo Pack</span>
+                  <h4 class="fw-bold mb-0">Double Burger Deal</h4>
+                  <div class="combo-price-bubble">
+                    <span class="currency">$</span>
+                    <span class="price-val">19</span>
+                  </div>
+                </div>
+                <div class="combo-body">
+                  <ul class="combo-list">
+                    <li><i class="bi bi-check-circle-fill"></i> 2x Truffle Beef Burgers</li>
+                    <li><i class="bi bi-check-circle-fill"></i> 1x Large Golden French Fries</li>
+                    <li><i class="bi bi-check-circle-fill"></i> 2x Fresh Fruit Smoothies</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Garlic Dip & Hot Ketchup</li>
+                  </ul>
+                  <a href="menu.html" class="btn btn-outline-custom w-100 mt-auto">Order Pack Now</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Why Choose Us -->
+  <section class="section-padding bg-theme-primary">
+    <div class="container">
+      <div class="section-title-wrapper text-center">
+        <span class="section-subtitle">Our Standards</span>
+        <h2 class="section-title">Why Sizzle is Different</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- Feature 1 -->
+        <div class="col-md-4" data-aos="fade-up">
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="bi bi-patch-check"></i>
+            </div>
+            <h4 class="fw-bold mb-3">100% Sourdough Base</h4>
+            <p class="text-muted mb-0">
+              We ferment our artisanal pizza dough naturally for over 24 hours to ensure an exceptionally light, fluffy, and digestible crust.
+            </p>
+          </div>
+        </div>
+        
+        <!-- Feature 2 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="bi bi-truck"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Supercharged Express Delivery</h4>
+            <p class="text-muted mb-0">
+              Baked, packed into thermal thermal-insulated bags, and sped directly to your door in under 30 minutes. Fresh and sizzling hot.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="feature-card">
+            <div class="feature-icon-box">
+              <i class="bi bi-award"></i>
+            </div>
+            <h4 class="fw-bold mb-3">Chef-Curated Recipes</h4>
+            <p class="text-muted mb-0">
+              Created by award-winning chefs using premium localized ingredients, fresh-picked basil leaves, and virgin cold-pressed olive oils.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Location + Ordering Information -->
+  <section class="section-padding bg-theme-secondary">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Map Placeholder -->
+        <div class="col-lg-6 mb-5 mb-lg-0" data-aos="fade-right">
+          <div class="rounded-lg shadow-sm overflow-hidden" style="height: 400px; border: 1px solid var(--border-color); position: relative; background: var(--bg-tertiary);">
+            <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
+              <div class="fs-1 text-danger mb-3"><i class="bi bi-geo-alt-fill"></i></div>
+              <h5 class="fw-bold text-dark">Slice & Sizzle Restaurant Location</h5>
+              <p class="text-muted px-4">742 Gourmet Avenue, Food City, CA 90210</p>
+              <a href="https://maps.google.com" target="_blank" class="btn btn-outline-custom">Open in Google Maps</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-lg-6 px-lg-5" data-aos="fade-left">
+          <span class="section-subtitle">Visit Us</span>
+          <h2 class="section-title">Order Takeaway, Dine-in or Delivery</h2>
+          
+          <div class="mb-4">
+            <h5 class="fw-bold mb-2"><i class="bi bi-telephone-outbound text-danger me-2"></i> Instant Hotline Support</h5>
+            <p class="text-muted">Dial our restaurant support: <a href="tel:+18005557766" class="fw-bold text-danger">+1 (800) 555-7766</a></p>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="fw-bold mb-2"><i class="bi bi-clock text-danger me-2"></i> Working Hours</h5>
+            <p class="text-muted mb-1">Monday - Friday: 11:00 AM - 11:00 PM</p>
+            <p class="text-muted">Saturday - Sunday: 10:00 AM - Midnight</p>
+          </div>
+
+          <div class="mb-4">
+            <h5 class="fw-bold mb-2"><i class="bi bi-bicycle text-danger me-2"></i> Find Us on Delivery Apps</h5>
+            <div class="d-flex flex-wrap gap-3">
+              <span class="badge bg-light text-dark p-2 px-3 border"><i class="bi bi-check2-circle text-success me-1"></i> Uber Eats</span>
+              <span class="badge bg-light text-dark p-2 px-3 border"><i class="bi bi-check2-circle text-success me-1"></i> DoorDash</span>
+              <span class="badge bg-light text-dark p-2 px-3 border"><i class="bi bi-check2-circle text-success me-1"></i> GrubHub</span>
+            </div>
+          </div>
+
+          <a href="contact.html" class="btn btn-primary-custom mt-2">Book a Table / Reservate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4 col-md-6">
+          <a class="footer-logo" href="index.html">
+            <i class="bi bi-fire"></i> Slice & Sizzle
+          </a>
+          <p class="text-muted mb-4">
+            A premium local restaurant dedicated to bringing you the ultimate fast-food luxury. Baked with love and sourdough bases.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="footer-social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="footer-title">Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Full Menu</a></li>
+            <li><a href="deals.html">Promo Deals</a></li>
+            <li><a href="about.html">About Restaurant</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-6 col-6">
+          <h5 class="footer-title">Popular Items</h5>
+          <ul class="footer-links">
+            <li><a href="menu.html">Pepperoni Supreme</a></li>
+            <li><a href="menu.html">Beef Truffle Burger</a></li>
+            <li><a href="menu.html">Basil Margherita</a></li>
+            <li><a href="menu.html">Crispy French Fries</a></li>
+            <li><a href="menu.html">Gluten-Free Crusts</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-6">
+          <h5 class="footer-title">Instagram Gallery</h5>
+          <div class="instagram-grid mb-4">
+            <div class="instagram-grid-item">
+              <a href="assets/images/hero-pizza.jpg" class="glightbox" data-gallery="instagram">
+                <img src="assets/images/hero-pizza.jpg" alt="Instagram food post 1">
+              </a>
+            </div>
+            <div class="instagram-grid-item">
+              <a href="assets/images/burger-1.jpg" class="glightbox" data-gallery="instagram">
+                <img src="assets/images/burger-1.jpg" alt="Instagram food post 2">
+              </a>
+            </div>
+            <div class="instagram-grid-item">
+              <a href="assets/images/pasta-1.jpg" class="glightbox" data-gallery="instagram">
+                <img src="assets/images/pasta-1.jpg" alt="Instagram food post 3">
+              </a>
+            </div>
+            <div class="instagram-grid-item">
+              <a href="assets/images/pizza-2.jpg" class="glightbox" data-gallery="instagram">
+                <img src="assets/images/pizza-2.jpg" alt="Instagram food post 4">
+              </a>
+            </div>
+            <div class="instagram-grid-item">
+              <a href="assets/images/pizza-3.jpg" class="glightbox" data-gallery="instagram">
+                <img src="assets/images/pizza-3.jpg" alt="Instagram food post 5">
+              </a>
+            </div>
+            <div class="instagram-grid-item">
+              <a href="assets/images/kitchen-1.jpg" class="glightbox" data-gallery="instagram">
+                <img src="assets/images/kitchen-1.jpg" alt="Instagram food post 6">
+              </a>
+            </div>
+          </div>
+          
+          <h6 class="fw-bold mb-2">Subscribe Newsletter</h6>
+          <form class="needs-validation d-flex gap-2" novalidate>
+            <input type="email" class="form-control rounded-pill border-color px-3" placeholder="Your Email Address" required>
+            <button class="btn btn-primary-custom py-2" type="submit">Join</button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
+        <p class="mb-0">&copy; 2026 Slice & Sizzle. All Rights Reserved. Crafted for premium resale.</p>
+        <p class="mb-0">Designed for luxury fast food experiences.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Switchers and Scroll Actions -->
+  <div class="floating-actions">
+    <button class="btn-floating btn-back-to-top" id="back-to-top-btn" aria-label="Back to Top">
+      <i class="bi bi-arrow-up-short"></i>
+    </button>
+  </div>
+
+  <!-- JavaScript CDN Plugins -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+  <script src="assets/js/main.js"></script>
+
+  <!-- Page specific Swiper and countdown triggers -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Swiper categories init
+      new Swiper('.categorySwiper', {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },
+        breakpoints: {
+          480: { slidesPerView: 2, spaceBetween: 15 },
+          768: { slidesPerView: 4, spaceBetween: 20 },
+          1024: { slidesPerView: 5, spaceBetween: 25 },
+          1200: { slidesPerView: 6, spaceBetween: 30 }
+        }
+      });
+
+      // Countdown Timer Logic
+      const targetDate = new Date();
+      targetDate.setDate(targetDate.getDate() + 3); // 3 days from now
+      
+      function updateCountdown() {
+        const now = new Date().getTime();
+        const difference = targetDate - now;
+
+        if (difference < 0) {
+          clearInterval(timerInterval);
+          return;
+        }
+
+        const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+        document.getElementById('days').textContent = d < 10 ? '0' + d : d;
+        document.getElementById('hours').textContent = h < 10 ? '0' + h : h;
+        document.getElementById('minutes').textContent = m < 10 ? '0' + m : m;
+        document.getElementById('seconds').textContent = s < 10 ? '0' + s : s;
+      }
+      
+      const timerInterval = setInterval(updateCountdown, 1000);
+      updateCountdown(); // first immediate call
+    });
+  </script>
+</body>
+</html>
