@@ -49,8 +49,6 @@
                 <li><a class="dropdown-item" href="about.html">About Us</a></li>
                 <li><a class="dropdown-item" href="chefs.html">Our Chefs</a></li>
                 <li><a class="dropdown-item" href="gallery.html">Gallery</a></li>
-                <li><a class="dropdown-item" href="coming-soon.html">Coming Soon</a></li>
-                <li><a class="dropdown-item" href="404.html">404 Error Page</a></li>
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
@@ -75,15 +73,39 @@
       <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body">
-      <ul class="navbar-nav justify-content-end flex-grow-1 pe-3 mb-4">
-        <li class="nav-item mb-2"><a class="nav-link" href="index.html">Home 1 (Appetizing)</a></li>
-        <li class="nav-item mb-2"><a class="nav-link" href="home-2.html">Home 2 (Pizza Builder)</a></li>
-        <li class="nav-item mb-2"><a class="nav-link" href="menu.html">Menu</a></li>
-        <li class="nav-item mb-2"><a class="nav-link" href="deals.html">Deals</a></li>
-        <li class="nav-item mb-2"><a class="nav-link" href="about.html">About Us</a></li>
-        <li class="nav-item mb-2"><a class="nav-link" href="chefs.html">Our Chefs</a></li>
-        <li class="nav-item mb-2"><a class="nav-link" href="gallery.html">Gallery</a></li>
-        <li class="nav-item mb-2"><a class="nav-link active" href="contact.html">Contact</a></li>
+            <ul class="navbar-nav flex-grow-1 mb-4">
+
+        <!-- Home Dropdown -->
+        <li class="nav-item mb-1">
+          <a class="nav-link d-flex justify-content-between align-items-center mobile-dropdown-toggle" href="#" data-bs-toggle="collapse" data-bs-target="#mobileHomeMenu" aria-expanded="false">
+            Home <i class="bi bi-chevron-down mobile-chev"></i>
+          </a>
+          <div class="collapse ps-3" id="mobileHomeMenu">
+            <ul class="navbar-nav">
+              <li class="nav-item"><a class="nav-link py-2" href="index.html">Home 1 (Appetizing)</a></li>
+              <li class="nav-item"><a class="nav-link py-2" href="home-2.html">Home 2 (Pizza Builder)</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item mb-1"><a class="nav-link" href="menu.html">Menu</a></li>
+        <li class="nav-item mb-1"><a class="nav-link" href="deals.html">Deals</a></li>
+
+        <!-- Pages Dropdown -->
+        <li class="nav-item mb-1">
+          <a class="nav-link d-flex justify-content-between align-items-center mobile-dropdown-toggle" href="#" data-bs-toggle="collapse" data-bs-target="#mobilePagesMenu" aria-expanded="false">
+            Pages <i class="bi bi-chevron-down mobile-chev"></i>
+          </a>
+          <div class="collapse ps-3" id="mobilePagesMenu">
+            <ul class="navbar-nav">
+              <li class="nav-item"><a class="nav-link py-2" href="about.html">About Us</a></li>
+              <li class="nav-item"><a class="nav-link py-2" href="chefs.html">Our Chefs</a></li>
+              <li class="nav-item"><a class="nav-link py-2" href="gallery.html">Gallery</a></li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="nav-item mb-1"><a class="nav-link" href="contact.html">Contact</a></li>
       </ul>
       <div class="d-flex flex-column gap-3">
         <div class="d-flex justify-content-between align-items-center">
@@ -100,12 +122,12 @@
   </div>
 
   <!-- PAGE HERO BANNER -->
-  <section class="section-padding text-center position-relative" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('assets/images/kitchen-1.jpg') no-repeat center center/cover; margin-top: 80px; padding: 120px 0;">
-    <div class="container text-white py-4">
-      <h1 class="display-3 fw-bold mb-3">Get in Touch</h1>
+  <section class="section-padding text-center position-relative" style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/images/contact_hero.png') no-repeat center center; background-size: cover; margin-top: 80px; padding: 120px 0;">
+    <div class="container py-4">
+      <h1 class="display-3 fw-bold mb-3 text-white">Get in Touch</h1>
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb justify-content-center mb-0">
-          <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+          <li class="breadcrumb-item"><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
           <li class="breadcrumb-item text-white active" aria-current="page">Contact</li>
         </ol>
       </nav>
@@ -173,12 +195,12 @@
             <h4 class="fw-bold mb-4">Direct Message</h4>
             
             <form class="needs-validation row g-3" novalidate>
-              <div class="col-sm-6">
+              <div class="col-12">
                 <label class="form-label small text-muted fw-bold">Full Name</label>
                 <input type="text" class="form-control border-color bg-theme-primary text-dark" required>
                 <div class="invalid-feedback">Name is required.</div>
               </div>
-              <div class="col-sm-6">
+              <div class="col-12">
                 <label class="form-label small text-muted fw-bold">Email Address</label>
                 <input type="email" class="form-control border-color bg-theme-primary text-dark" required>
                 <div class="invalid-feedback">A valid email is required.</div>
@@ -203,15 +225,14 @@
     </div>
   </section>
 
-  <!-- GOOGLE MAPS PLACEHOLDER -->
+  <!-- MODERN INTERACTIVE MAP -->
   <section class="section-padding bg-theme-secondary py-0">
     <div class="rounded-0 overflow-hidden" style="height: 450px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); position: relative; background: var(--bg-tertiary);">
-      <div class="position-absolute top-50 start-50 translate-middle text-center w-100">
-        <div class="fs-1 text-danger mb-3"><i class="bi bi-geo-alt-fill"></i></div>
-        <h4 class="fw-bold text-dark">Slice & Sizzle Flagship Lounge</h4>
-        <p class="text-muted px-4">742 Gourmet Avenue, Food City, CA 90210</p>
-        <a href="https://maps.google.com" target="_blank" class="btn btn-primary-custom px-4 py-2 mt-2">Open in Google Maps</a>
-      </div>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.7152203584424!2d-118.4003563242617!3d34.05123927315759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bbf18ce53cc1%3A0xc39958dc115a3bb6!2sBeverly%20Hills%2C%20CA%2090210%2C%20USA!5e0!3m2!1sen!2sin!4v1714123456789!5m2!1sen!2sin" 
+              width="100%" height="100%" 
+              style="border:0; filter: invert(90%) hue-rotate(180deg) contrast(1.1) brightness(1.1);" 
+              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
     </div>
   </section>
 
@@ -300,7 +321,7 @@
           </p>
           <div class="footer-socials">
             <a href="#" class="footer-social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" class="footer-social-link" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+            <a href="#" class="footer-social-link" aria-label="X"><i class="bi bi-twitter-x"></i></a>
             <a href="#" class="footer-social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
             <a href="#" class="footer-social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
           </div>
@@ -314,6 +335,8 @@
             <li><a href="deals.html">Promo Deals</a></li>
             <li><a href="about.html">About Restaurant</a></li>
             <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="coming-soon.html">Coming Soon</a></li>
+            <li><a href="404.html">404 Error Page</a></li>
           </ul>
         </div>
 
@@ -329,41 +352,8 @@
         </div>
 
         <div class="col-lg-4 col-md-6">
-          <h5 class="footer-title">Instagram Gallery</h5>
-          <div class="instagram-grid mb-4">
-            <div class="instagram-grid-item">
-              <a href="assets/images/hero-pizza.jpg" class="glightbox" data-gallery="instagram">
-                <img src="assets/images/hero-pizza.jpg" alt="Instagram food post 1">
-              </a>
-            </div>
-            <div class="instagram-grid-item">
-              <a href="assets/images/burger-1.jpg" class="glightbox" data-gallery="instagram">
-                <img src="assets/images/burger-1.jpg" alt="Instagram food post 2">
-              </a>
-            </div>
-            <div class="instagram-grid-item">
-              <a href="assets/images/pasta-1.jpg" class="glightbox" data-gallery="instagram">
-                <img src="assets/images/pasta-1.jpg" alt="Instagram food post 3">
-              </a>
-            </div>
-            <div class="instagram-grid-item">
-              <a href="assets/images/pizza-2.jpg" class="glightbox" data-gallery="instagram">
-                <img src="assets/images/pizza-2.jpg" alt="Instagram food post 4">
-              </a>
-            </div>
-            <div class="instagram-grid-item">
-              <a href="assets/images/pizza-3.jpg" class="glightbox" data-gallery="instagram">
-                <img src="assets/images/pizza-3.jpg" alt="Instagram food post 5">
-              </a>
-            </div>
-            <div class="instagram-grid-item">
-              <a href="assets/images/kitchen-1.jpg" class="glightbox" data-gallery="instagram">
-                <img src="assets/images/kitchen-1.jpg" alt="Instagram food post 6">
-              </a>
-            </div>
-          </div>
-          
-          <h6 class="fw-bold mb-2">Subscribe Newsletter</h6>
+          <h5 class="footer-title">Subscribe Newsletter</h5>
+          <p class="text-muted mb-3">Stay updated with our latest delicious offers, seasonal menus, and premium recipes.</p>
           <form class="needs-validation d-flex gap-2" novalidate>
             <input type="email" class="form-control rounded-pill border-color px-3" placeholder="Your Email Address" required>
             <button class="btn btn-primary-custom py-2" type="submit">Join</button>
@@ -373,7 +363,7 @@
       
       <div class="footer-bottom d-flex flex-wrap justify-content-between align-items-center">
         <p class="mb-0">&copy; 2026 Slice & Sizzle. All Rights Reserved. Crafted for premium resale.</p>
-        <p class="mb-0">Designed for luxury fast food experiences.</p>
+        <p class="mb-0"><a href="#" class="text-muted">Privacy Policy</a> | <a href="#" class="text-muted">Terms of Service</a></p>
       </div>
     </div>
   </footer>

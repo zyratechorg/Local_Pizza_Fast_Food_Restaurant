@@ -98,12 +98,45 @@
 }
 
 /* Global Styles */
+html {
+  overflow-x: hidden;
+  max-width: 100%;
+}
 body {
   font-family: var(--font-body);
   background-color: var(--bg-primary);
   color: var(--text-main);
   transition: background-color 0.5s ease, color 0.5s ease;
   overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Prevent all sections from causing horizontal overflow on mobile */
+section, header, footer {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Ensure containers never exceed viewport */
+@media (max-width: 991.98px) {
+  .container, .container-fluid {
+    padding-left: 16px;
+    padding-right: 16px;
+    max-width: 100%;
+  }
+  /* Ensure rows don't bleed outside their containers */
+  .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  /* Prevent any element with fixed large width from causing scroll */
+  [style*="width: 450px"],
+  [style*="width: 400px"],
+  [style*="width: 380px"],
+  [style*="width: 300px"],
+  [style*="width: 250px"] {
+    max-width: 100% !important;
+  }
 }
 
 /* Custom Text Overrides */
@@ -204,9 +237,9 @@ img {
   padding: 8px 16px;
   color: var(--text-main);
 }
-.dropdown-item:hover {
-  background-color: var(--primary-light);
-  color: var(--primary);
+.dropdown-item:hover, .dropdown-item.active {
+  background-color: var(--primary-light) !important;
+  color: var(--primary) !important;
 }
 
 /* Offcanvas Mobile */
@@ -216,6 +249,46 @@ img {
 }
 .offcanvas-header {
   border-bottom: 1px solid var(--border-color);
+}
+
+/* Mobile Nav Dropdown Toggle */
+.mobile-dropdown-toggle {
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+  transition: var(--transition-fast);
+}
+.mobile-dropdown-toggle:hover {
+  background-color: var(--primary-light);
+  color: var(--primary) !important;
+}
+.mobile-chev {
+  font-size: 0.75rem;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+.mobile-dropdown-toggle[aria-expanded="true"] .mobile-chev {
+  transform: rotate(180deg);
+}
+.mobile-dropdown-toggle[aria-expanded="true"] {
+  color: var(--primary) !important;
+  background-color: var(--primary-light);
+}
+#mobileHomeMenu .nav-link,
+#mobilePagesMenu .nav-link {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-radius: var(--radius-pill);
+  padding-left: 12px !important;
+  border-left: 2px solid var(--border-color);
+  margin-bottom: 2px;
+}
+#mobileHomeMenu .nav-link:hover,
+#mobilePagesMenu .nav-link:hover,
+#mobileHomeMenu .nav-link.active,
+#mobilePagesMenu .nav-link.active {
+  color: var(--primary) !important;
+  border-left-color: var(--primary);
+  background-color: var(--primary-light);
 }
 
 /* Premium Buttons */
@@ -376,6 +449,7 @@ img {
   letter-spacing: 2px;
   font-size: 0.9rem;
   margin-bottom: 10px;
+  display: block;
 }
 
 /* Food/Product Cards */
@@ -821,7 +895,7 @@ img {
 }
 .combo-header {
   background-color: var(--primary-light);
-  padding: 24px;
+  padding: 40px 24px 24px;
   text-align: center;
   position: relative;
 }
@@ -894,6 +968,19 @@ img {
   position: relative;
   box-shadow: var(--card-shadow);
   overflow: hidden;
+  transition: all 0.3s ease;
+}
+.coupon-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(193, 39, 45, 0.15);
+}
+.deal-voucher-card {
+  transition: all 0.3s ease;
+}
+.deal-voucher-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary) !important;
+  box-shadow: 0 12px 30px rgba(193, 39, 45, 0.1) !important;
 }
 .coupon-card::before, .coupon-card::after {
   content: '';
@@ -987,19 +1074,29 @@ img {
 .topping-option-btn {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 15px;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   cursor: pointer;
   background: var(--bg-primary);
   transition: var(--transition-fast);
   width: 100%;
+  height: 100%;
   user-select: none;
+  overflow: hidden;
+}
+.topping-option-btn span {
+  flex: 1;
+  text-align: left;
+  line-height: 1.2;
 }
 .topping-option-btn:hover {
   border-color: var(--primary);
   background-color: var(--bg-secondary);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(193, 39, 45, 0.1);
 }
 .topping-option-btn input {
   display: none;
@@ -1015,7 +1112,7 @@ img {
   object-fit: contain;
 }
 .topping-option-btn .checkbox-indicator {
-  margin-left: auto;
+  flex-shrink: 0;
   font-size: 1.1rem;
   color: var(--text-muted);
 }
@@ -1104,9 +1201,10 @@ img {
 /* Gallery Layout Masonry */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   grid-gap: 24px;
   grid-auto-flow: dense;
+  max-width: 100%;
 }
 .gallery-item {
   position: relative;
@@ -1123,6 +1221,10 @@ img {
   aspect-ratio: 0.5;
 }
 @media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    grid-gap: 12px;
+  }
   .gallery-item.wide {
     grid-column: span 1;
   }
@@ -1350,3 +1452,180 @@ footer {
 .instagram-grid-item:hover img {
   transform: scale(1.1);
 }
+
+/* Generic Hover Lift Effect */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--hover-shadow);
+  border-color: var(--primary) !important;
+}
+
+/* ============================================================
+   MOBILE & TABLET CENTER ALIGNMENT  (max-width: 991.98px)
+   ============================================================ */
+@media (max-width: 991.98px) {
+
+  /* --- Text alignment (exclude offcanvas nav) --- */
+  h1, h2, h3, h4, h5, h6,
+  .section-title,
+  .section-subtitle,
+  .footer-title,
+  .lead {
+    text-align: center !important;
+  }
+
+  p:not(.offcanvas *),
+  span:not(.offcanvas *),
+  label:not(.offcanvas *),
+  .text-muted:not(.offcanvas *) {
+    text-align: center !important;
+  }
+
+  /* --- Breadcrumb always centered --- */
+  .breadcrumb {
+    justify-content: center !important;
+  }
+
+  /* --- Section title wrapper --- */
+  .section-title-wrapper {
+    text-align: center !important;
+    align-items: center !important;
+    flex-direction: column !important;
+  }
+
+  /* --- Buttons: center & stack (outside offcanvas) --- */
+  .d-flex.gap-3:not(.offcanvas *),
+  .d-flex.gap-2:not(.offcanvas *) {
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* --- Icon + text rows outside offcanvas --- */
+  .d-flex.align-items-center:not(.offcanvas *) {
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  /* --- Stat/achievement number blocks --- */
+  .col-6:not(.offcanvas *),
+  .col-sm-6:not(.offcanvas *) {
+    text-align: center !important;
+  }
+
+  /* --- Feature cards, food cards --- */
+  .feature-card,
+  .food-card,
+  .special-card,
+  .chef-card,
+  .coupon-card,
+  .deal-voucher-card {
+    text-align: center !important;
+  }
+
+  /* --- Footer links & columns --- */
+  .footer-links {
+    text-align: center !important;
+    padding-left: 0 !important;
+    list-style: none !important;
+  }
+
+  /* --- Footer bottom bar --- */
+  .footer-bottom {
+    text-align: center !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  /* --- Contact info items --- */
+  .contact-info-item {
+    text-align: center !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  /* --- Star / badge rows in hero --- */
+  .badge, .text-warning {
+    display: inline-block;
+  }
+
+  /* --- Delivery app badge buttons --- */
+  .d-flex.flex-wrap:not(.offcanvas *) {
+    justify-content: center !important;
+  }
+
+  /* --- About / chef / story image column spacing --- */
+  [data-aos]:not(.offcanvas *) {
+    text-align: center !important;
+  }
+
+  /* --- newsletter form --- */
+  .newsletter-card form,
+  .newsletter-card .d-flex {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  /* =====================================================
+     OFFCANVAS MOBILE NAV — Center-aligned layout
+     ===================================================== */
+
+  /* All regular nav links — centered */
+  .offcanvas .nav-link {
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  /* Dropdown toggle links — centered text, chevron floats right */
+  .offcanvas .mobile-dropdown-toggle {
+    display: block !important;
+    text-align: center !important;
+    width: 100% !important;
+    position: relative !important;
+    padding-right: 36px !important;
+    padding-left: 36px !important;
+  }
+  .offcanvas .mobile-dropdown-toggle .mobile-chev {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .offcanvas .mobile-dropdown-toggle[aria-expanded="true"] .mobile-chev {
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  /* Sub-items under Home / Pages dropdowns — centered */
+  #mobileHomeMenu .nav-link,
+  #mobilePagesMenu .nav-link {
+    text-align: center !important;
+    justify-content: center !important;
+    border-left: none !important;
+    border-bottom: 1px solid var(--border-color);
+    padding-left: 0 !important;
+  }
+
+  /* Text elements inside offcanvas */
+  .offcanvas p,
+  .offcanvas span,
+  .offcanvas label {
+    text-align: center !important;
+  }
+
+  /* Theme Mode & Direction rows — keep space-between for label + button */
+  .offcanvas .d-flex.justify-content-between {
+    justify-content: space-between !important;
+  }
+  .offcanvas .d-flex.justify-content-between span {
+    text-align: left !important;
+  }
+
+  /* Order Now button — full width, centered */
+  .offcanvas .btn-primary-custom {
+    width: 100% !important;
+    text-align: center !important;
+  }
+}
+
