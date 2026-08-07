@@ -59,7 +59,7 @@
             <button class="btn btn-outline-custom" id="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
               <i class="bi bi-moon-stars-fill"></i>
             </button>
-            <a href="menu.html" class="btn btn-primary-custom">Order Now</a>
+            <a href="login.html" class="btn btn-primary-custom">Login</a>
           </div>
         </div>
       </div>
@@ -108,35 +108,21 @@
         <li class="nav-item mb-1"><a class="nav-link" href="contact.html">Contact</a></li>
       </ul>
       <div class="d-flex flex-column gap-3">
-        <div class="d-flex justify-content-between align-items-center">
-          <span>Theme Mode</span>
-          <button class="btn btn-outline-custom w-50" onclick="document.getElementById('theme-toggle-btn').click();">Switch</button>
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <button class="btn btn-outline-custom w-50" id="rtl-toggle-mobile" onclick="document.getElementById('rtl-toggle-btn').click();">RTL</button>
+          <button class="btn btn-outline-custom w-50" id="theme-toggle-mobile" onclick="document.getElementById('theme-toggle-btn').click();">
+            <i class="bi bi-moon-stars-fill"></i>
+          </button>
         </div>
-        <div class="d-flex justify-content-between align-items-center">
-          <span>Direction</span>
-          <button class="btn btn-outline-custom w-50" onclick="document.getElementById('rtl-toggle-btn').click();">LTR/RTL</button>
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-primary-custom w-100">Login</a>
         </div>
-        <a href="menu.html" class="btn btn-primary-custom w-100">Order Now</a>
       </div>
     </div>
   </div>
 
-  <!-- BREADCRUMBS -->
-  <section class="bg-theme-secondary py-3 border-bottom border-color" style="margin-top: 80px;">
-    <div class="container">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb mb-0">
-          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-          <li class="breadcrumb-item"><a href="menu.html">Menu</a></li>
-          <li class="breadcrumb-item"><a href="menu.html">Pizzas</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Pepperoni Supreme</li>
-        </ol>
-      </nav>
-    </div>
-  </section>
-
   <!-- PRODUCT CORE DETAIL SHOWCASE -->
-  <section class="section-padding bg-theme-primary">
+  <section class="section-padding bg-theme-primary" style="margin-top: 80px;">
     <div class="container">
       <div class="row g-5 align-items-center">
         

@@ -59,7 +59,7 @@
             <button class="btn btn-outline-custom" id="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
               <i class="bi bi-moon-stars-fill"></i>
             </button>
-            <a href="menu.html" class="btn btn-primary-custom">Order Now</a>
+            <a href="login.html" class="btn btn-primary-custom">Login</a>
           </div>
         </div>
       </div>
@@ -108,15 +108,15 @@
         <li class="nav-item mb-1"><a class="nav-link" href="contact.html">Contact</a></li>
       </ul>
       <div class="d-flex flex-column gap-3">
-        <div class="d-flex justify-content-between align-items-center">
-          <span>Theme Mode</span>
-          <button class="btn btn-outline-custom w-50" onclick="document.getElementById('theme-toggle-btn').click();">Switch</button>
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <button class="btn btn-outline-custom w-50" id="rtl-toggle-mobile" onclick="document.getElementById('rtl-toggle-btn').click();">RTL</button>
+          <button class="btn btn-outline-custom w-50" id="theme-toggle-mobile" onclick="document.getElementById('theme-toggle-btn').click();">
+            <i class="bi bi-moon-stars-fill"></i>
+          </button>
         </div>
-        <div class="d-flex justify-content-between align-items-center">
-          <span>Direction</span>
-          <button class="btn btn-outline-custom w-50" onclick="document.getElementById('rtl-toggle-btn').click();">LTR/RTL</button>
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-primary-custom w-100">Login</a>
         </div>
-        <a href="menu.html" class="btn btn-primary-custom w-100">Order Now</a>
       </div>
     </div>
   </div>
@@ -125,12 +125,7 @@
   <section class="section-padding text-center position-relative" style="background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('assets/images/menu_hero.jpg') no-repeat center center; background-size: cover; margin-top: 80px; padding: 120px 0;">
     <div class="container py-4">
       <h1 class="display-3 fw-bold mb-3 text-white">Our Gastronomic Menu</h1>
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb justify-content-center mb-0">
-          <li class="breadcrumb-item"><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
-          <li class="breadcrumb-item text-white active" aria-current="page">Menu</li>
-        </ol>
-      </nav>
+
     </div>
   </section>
 

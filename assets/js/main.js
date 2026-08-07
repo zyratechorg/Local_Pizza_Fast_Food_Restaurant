@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Theme Mode Toggle (Light/Dark) ---
   const themeToggleBtn = document.getElementById('theme-toggle-btn');
-  const themeIcon = themeToggleBtn ? themeToggleBtn.querySelector('i') : null;
   const currentTheme = localStorage.getItem('theme') || 'light';
 
   // Apply initial theme
@@ -32,12 +31,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateThemeIcon(theme) {
-    if (!themeIcon) return;
-    if (theme === 'dark') {
-      themeIcon.className = 'bi bi-sun-fill';
-    } else {
-      themeIcon.className = 'bi bi-moon-stars-fill';
-    }
+    const themeIcons = document.querySelectorAll('#theme-toggle-btn i, #theme-toggle-mobile i');
+    themeIcons.forEach(icon => {
+      if (theme === 'dark') {
+        icon.className = 'bi bi-sun-fill';
+      } else {
+        icon.className = 'bi bi-moon-stars-fill';
+      }
+    });
   }
 
   // --- LTR / RTL Script Switcher ---
@@ -59,9 +60,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function applyDirection(dir) {
     document.documentElement.setAttribute('dir', dir);
-    if (rtlToggleBtn) {
-      rtlToggleBtn.textContent = dir === 'rtl' ? 'LTR' : 'RTL';
-    }
+    const buttons = document.querySelectorAll('#rtl-toggle-btn, #rtl-toggle-mobile');
+    buttons.forEach(btn => {
+      btn.textContent = dir === 'rtl' ? 'LTR' : 'RTL';
+    });
     // Swap bootstrap stylesheet link
     if (bootstrapLink) {
       if (dir === 'rtl') {
@@ -90,6 +92,40 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // --- Active Page Highlighting for Mobile Navigation ---
+  let currentPath = window.location.pathname.split('/').pop();
+  if (!currentPath || currentPath === '') {
+    currentPath = 'index.html';
+  }
+  if (currentPath === 'menu-details.html') {
+    currentPath = 'menu.html';
+  }
+
+  const mobileNavLinks = document.querySelectorAll('.offcanvas .nav-link');
+  mobileNavLinks.forEach(link => {
+    link.classList.remove('active');
+  });
+
+  mobileNavLinks.forEach(link => {
+    let href = link.getAttribute('href');
+    if (href) {
+      href = href.split('/').pop();
+    }
+    if (href === currentPath) {
+      link.classList.add('active');
+      
+      const parentCollapse = link.closest('.collapse');
+      if (parentCollapse) {
+        parentCollapse.classList.add('show');
+        const toggleBtn = document.querySelector(`[data-bs-target="#${parentCollapse.id}"]`);
+        if (toggleBtn) {
+          toggleBtn.classList.add('active');
+          toggleBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+    }
+  });
 
   // --- Favorite Button Interaction ---
   const favBtns = document.querySelectorAll('.btn-favorite');

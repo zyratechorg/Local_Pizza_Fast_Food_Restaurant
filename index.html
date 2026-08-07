@@ -95,7 +95,7 @@
             <button class="btn btn-outline-custom" id="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
               <i class="bi bi-moon-stars-fill"></i>
             </button>
-            <a href="menu.html" class="btn btn-primary-custom">Order Now</a>
+            <a href="login.html" class="btn btn-primary-custom">Login</a>
           </div>
         </div>
       </div>
@@ -144,15 +144,15 @@
         <li class="nav-item mb-1"><a class="nav-link" href="contact.html">Contact</a></li>
       </ul>
       <div class="d-flex flex-column gap-3">
-        <div class="d-flex justify-content-between align-items-center">
-          <span>Theme Mode</span>
-          <button class="btn btn-outline-custom w-50" id="theme-toggle-mobile" onclick="document.getElementById('theme-toggle-btn').click();">Switch</button>
+        <div class="d-flex align-items-center justify-content-between gap-2">
+          <button class="btn btn-outline-custom w-50" id="rtl-toggle-mobile" onclick="document.getElementById('rtl-toggle-btn').click();">RTL</button>
+          <button class="btn btn-outline-custom w-50" id="theme-toggle-mobile" onclick="document.getElementById('theme-toggle-btn').click();">
+            <i class="bi bi-moon-stars-fill"></i>
+          </button>
         </div>
-        <div class="d-flex justify-content-between align-items-center">
-          <span>Direction</span>
-          <button class="btn btn-outline-custom w-50" id="rtl-toggle-mobile" onclick="document.getElementById('rtl-toggle-btn').click();">LTR/RTL</button>
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-primary-custom w-100">Login</a>
         </div>
-        <a href="menu.html" class="btn btn-primary-custom w-100">Order Now</a>
       </div>
     </div>
   </div>
@@ -548,7 +548,7 @@
           </div>
         </div>
         
-        <div class="col-lg-6 px-lg-5" data-aos="fade-left">
+        <div class="col-lg-6 px-lg-5 ordering-info-col" data-aos="fade-left">
           <span class="section-subtitle">Visit Us</span>
           <h2 class="section-title">Order Takeaway, Dine-in or Delivery</h2>
           

@@ -269,10 +269,7 @@ img {
 .mobile-dropdown-toggle[aria-expanded="true"] .mobile-chev {
   transform: rotate(180deg);
 }
-.mobile-dropdown-toggle[aria-expanded="true"] {
-  color: var(--primary) !important;
-  background-color: var(--primary-light);
-}
+
 #mobileHomeMenu .nav-link,
 #mobilePagesMenu .nav-link {
   font-size: 0.9rem;
@@ -283,12 +280,27 @@ img {
   margin-bottom: 2px;
 }
 #mobileHomeMenu .nav-link:hover,
-#mobilePagesMenu .nav-link:hover,
-#mobileHomeMenu .nav-link.active,
-#mobilePagesMenu .nav-link.active {
+#mobilePagesMenu .nav-link:hover {
   color: var(--primary) !important;
   border-left-color: var(--primary);
   background-color: var(--primary-light);
+}
+
+/* Active Page Highlight in mobile/tablet nav drawer */
+.offcanvas .nav-link.active {
+  color: var(--primary) !important;
+  background-color: var(--primary-light) !important;
+}
+/* If it is a dropdown toggle, we don't want a background color highlight */
+.offcanvas .mobile-dropdown-toggle.active {
+  background-color: transparent !important;
+}
+/* For dropdown sub-items */
+.offcanvas #mobileHomeMenu .nav-link.active,
+.offcanvas #mobilePagesMenu .nav-link.active {
+  color: var(--primary) !important;
+  border-left-color: var(--primary) !important;
+  background-color: var(--primary-light) !important;
 }
 
 /* Premium Buttons */
@@ -370,7 +382,8 @@ img {
   font-size: 0.9rem;
 }
 
-#theme-toggle-btn {
+#theme-toggle-btn,
+#theme-toggle-mobile {
   padding: 6px 12px;
 }
 
@@ -821,6 +834,8 @@ img {
   font-weight: 700;
   font-size: 0.9rem;
   margin-bottom: 5px;
+  display: block;
+  min-height: 2.7rem;
 }
 .chef-skills {
   margin-top: 15px;
@@ -950,6 +965,7 @@ img {
   display: flex;
   align-items: center;
   gap: 10px;
+  text-align: start;
 }
 .combo-list li:last-child {
   border-bottom: none;
@@ -1091,6 +1107,9 @@ img {
   flex: 1;
   text-align: left;
   line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .topping-option-btn:hover {
   border-color: var(--primary);
@@ -1250,11 +1269,38 @@ img {
   opacity: 0;
   transition: var(--transition-smooth);
 }
+.gallery-overlay h4,
+.gallery-overlay h5,
+.gallery-overlay p,
+.gallery-overlay .small {
+  color: #ffffff !important;
+}
+.gallery-overlay .text-white-50,
+.gallery-overlay span.text-white-50,
+.gallery-overlay p.text-white-50 {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
 .gallery-item:hover .gallery-img {
   transform: scale(1.1);
 }
 .gallery-item:hover .gallery-overlay {
   opacity: 1;
+}
+/* Specific overrides for Gallery Page uniform grid */
+#gallery-masonry-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 991px) {
+  #gallery-masonry-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 20px;
+  }
+}
+@media (max-width: 576px) {
+  #gallery-masonry-grid {
+    grid-template-columns: repeat(1, 1fr);
+    grid-gap: 16px;
+  }
 }
 
 /* Skeleton Loading Shimmer */
@@ -1568,6 +1614,48 @@ footer {
     align-items: center !important;
   }
 
+  /* --- Order Takeaway section left/start alignment (prevents centered icons misalignment) --- */
+  .ordering-info-col h5,
+  .ordering-info-col p,
+  .ordering-info-col span,
+  .ordering-info-col .section-subtitle,
+  .ordering-info-col .section-title {
+    text-align: start !important;
+  }
+  .ordering-info-col .d-flex.flex-wrap {
+    justify-content: start !important;
+  }
+  .ordering-info-col .btn-primary-custom {
+    display: inline-block !important;
+    width: auto !important;
+    text-align: start !important;
+  }
+
+  /* --- Contact Info section left/start alignment (prevents centered icons misalignment) --- */
+  .contact-info-col h6,
+  .contact-info-col p,
+  .contact-info-col span,
+  .contact-info-col .section-subtitle,
+  .contact-info-col .section-title {
+    text-align: start !important;
+  }
+  .contact-info-col h6.connect-globally-text {
+    text-align: center !important;
+  }
+  .contact-info-col .d-flex.align-items-start {
+    justify-content: start !important;
+    text-align: start !important;
+  }
+  /* Removed .contact-info-col .d-flex.gap-3 to allow utility classes to center social icons */
+
+  /* --- Home 2 hero CTA buttons length alignment --- */
+  .hero-cta-buttons .btn {
+    width: 100% !important;
+    justify-content: center !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+
   /* =====================================================
      OFFCANVAS MOBILE NAV — Center-aligned layout
      ===================================================== */
@@ -1627,5 +1715,13 @@ footer {
     width: 100% !important;
     text-align: center !important;
   }
+}
+
+/* Custom Pizza Builder CTA Button style to ensure single-line text */
+.btn-builder-submit {
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
