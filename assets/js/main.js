@@ -275,4 +275,92 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // --- Dynamic Injection of Ordering Info Modal ---
+  const modalContainer = document.createElement('div');
+  modalContainer.innerHTML = `
+    <div class="modal fade modal-custom" id="orderingInfoModal" tabindex="-1" aria-labelledby="orderingInfoModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="orderingInfoModalLabel">
+              <i class="bi bi-info-circle text-danger me-2"></i> Ordering Information
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-4">
+              <!-- Dine-In Card -->
+              <div class="col-lg-4">
+                <div class="ordering-card">
+                  <div>
+                    <div class="card-icon">
+                      <i class="bi bi-shop"></i>
+                    </div>
+                    <h4 class="card-title">Dine-In</h4>
+                    <p class="text-muted">Enjoy the cozy, premium atmosphere of our restaurant with freshly served dishes.</p>
+                    <ul class="card-info-list">
+                      <li><i class="bi bi-check-circle-fill"></i> QR Code ordering right at your table.</li>
+                      <li><i class="bi bi-check-circle-fill"></i> Easy reservation or spontaneous walk-ins.</li>
+                      <li><i class="bi bi-check-circle-fill"></i> Cozy acoustic live music on weekends.</li>
+                      <li><i class="bi bi-check-circle-fill"></i> Grade-A kitchen hygiene & standards.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <a href="contact.html" class="btn btn-outline-custom btn-card-action">Book a Table</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Takeaway Card -->
+              <div class="col-lg-4">
+                <div class="ordering-card">
+                  <div>
+                    <div class="card-icon">
+                      <i class="bi bi-bag-heart"></i>
+                    </div>
+                    <h4 class="card-title">Takeaway</h4>
+                    <p class="text-muted">Order ahead online, skip the queue, and grab your piping-hot meal at the counter.</p>
+                    <ul class="card-info-list">
+                      <li><i class="bi bi-check-circle-fill"></i> Food prepared & packaged in 15 mins.</li>
+                      <li><i class="bi bi-check-circle-fill"></i> Special quick-pickup dedicated lane.</li>
+                      <li><i class="bi bi-check-circle-fill"></i> <strong>10% Off</strong> using code: <code class="text-danger">TAKE10</code>.</li>
+                      <li><i class="bi bi-check-circle-fill"></i> Eco-friendly premium containers.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <a href="menu.html" class="btn btn-outline-custom btn-card-action">Order Takeaway</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Delivery Card -->
+              <div class="col-lg-4">
+                <div class="ordering-card">
+                  <div>
+                    <div class="card-icon">
+                      <i class="bi bi-truck"></i>
+                    </div>
+                    <h4 class="card-title">Delivery</h4>
+                    <p class="text-muted">Express hot delivery straight to your home, office, or events with zero hassle.</p>
+                    <ul class="card-info-list">
+                      <li><i class="bi bi-check-circle-fill"></i> Free delivery for orders above $30.</li>
+                      <li><i class="bi bi-check-circle-fill"></i> Delivered in sealed thermal-insulated bags.</li>
+                      <li><i class="bi bi-check-circle-fill"></i> Average delivery time under 30 mins.</li>
+                      <li><i class="bi bi-check-circle-fill"></i> Live GPS tracker sent to your phone.</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <a href="menu.html" class="btn btn-primary-custom btn-card-action">Order Delivery</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modalContainer);
 });
+

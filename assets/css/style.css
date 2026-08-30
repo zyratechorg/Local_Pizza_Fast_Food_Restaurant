@@ -934,17 +934,20 @@ img {
   font-family: var(--font-heading);
   font-weight: 800;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   margin: 15px auto 0;
   box-shadow: 0 5px 15px rgba(242, 184, 36, 0.3);
+  gap: 2px;
 }
 .combo-price-bubble .currency {
-  font-size: 0.9rem;
+  font-size: 1.1rem;
+  align-self: center;
+  margin-top: -4px; /* visually raises the dollar symbol slightly */
 }
 .combo-price-bubble .price-val {
-  font-size: 1.4rem;
+  font-size: 1.8rem;
   line-height: 1;
 }
 .combo-body {
@@ -1724,4 +1727,142 @@ footer {
   align-items: center !important;
   justify-content: center !important;
 }
+
+/* Custom Modal Styles */
+.modal-custom .modal-content {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  color: var(--text-main);
+  box-shadow: var(--hover-shadow);
+  overflow: hidden;
+}
+
+.modal-custom .modal-header {
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-tertiary);
+  padding: 1.5rem 2rem;
+}
+
+.modal-custom .modal-header .modal-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.modal-custom .modal-body {
+  padding: 2.5rem 2rem;
+}
+
+/* Dark mode close button styling (Modal & Offcanvas Close Buttons) */
+[data-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%) !important;
+}
+
+.ordering-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  height: 100%;
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ordering-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--hover-shadow);
+  border-color: var(--primary);
+}
+
+.ordering-card .card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  transition: var(--transition-smooth);
+}
+
+.ordering-card:hover .card-icon {
+  background-color: var(--primary);
+  color: var(--bg-secondary);
+}
+
+.ordering-card .card-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.ordering-card .card-info-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.ordering-card .card-info-list li {
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.ordering-card .card-info-list li i {
+  color: var(--accent);
+  margin-top: 0.2rem;
+}
+
+.ordering-card .btn-card-action {
+  width: 100%;
+}
+
+/* Mobile view alignment for Ordering Info Modal cards */
+@media (max-width: 991.98px) {
+  .ordering-card {
+    text-align: center !important;
+  }
+  .ordering-card .card-icon {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .ordering-card .card-info-list {
+    display: inline-block !important;
+    text-align: start !important;
+  }
+}
+
+/* Dark mode visibility fixes */
+[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+[data-theme="dark"] .navbar-toggler {
+  border-color: var(--border-color);
+}
+
+/* Accordion & FAQ dark mode contrast fixes */
+[data-theme="dark"] .accordion-button {
+  color: var(--text-main) !important;
+  background-color: var(--bg-secondary) !important;
+}
+[data-theme="dark"] .accordion-button::after {
+  filter: invert(1) grayscale(100%) brightness(200%) !important;
+}
+[data-theme="dark"] .accordion-button:not(.collapsed) {
+  color: var(--primary) !important;
+  background-color: var(--bg-tertiary) !important;
+}
+
+
+
+
 
